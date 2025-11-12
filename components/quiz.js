@@ -1,59 +1,107 @@
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, Image, StyleSheet, Platform } from "react-native";
 import { Picker } from "@react-native-picker/picker";
+import { LinearGradient } from "expo-linear-gradient";
 
 const QuestionCard = ({ question, image, options, selectedAnswer, onValueChange }) => {
   return (
-    <View style={styles.card}>
-      {image && <Image source={image} style={styles.image} />}
-      <Text style={styles.question}>{question}</Text>
+    <LinearGradient
+      colors={["#e3f2fd", "#ffffff"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={styles.card}
+    >
+      <Text style={styles.questionText}>{question}</Text>
 
-      <Picker
-        selectedValue={selectedAnswer}
-        style={styles.picker}
-        onValueChange={onValueChange}
-      >
-        <Picker.Item label="-- Select an answer --" value="" />
-        {options.map((opt, index) => (
-          <Picker.Item key={index} label={opt} value={opt} />
-        ))}
-      </Picker>
-    </View>
+      {image && (
+        <Image source={image} style={styles.image} resizeMode="contain" />
+      )}
+
+      <View style={styles.pickerWrapper}>
+        <Picker
+          selectedValue={selectedAnswer}
+          onValueChange={onValueChange}
+          style={styles.picker}
+          dropdownIconColor="#444"
+        >
+          <Picker.Item label="Select your answer..." value="" />
+          {options.map((option, index) => (
+            <Picker.Item key={index} label={option} value={option} />
+          ))}
+        </Picker>
+      </View>
+    </LinearGradient>
   );
 };
 
+export default QuestionCard;
+
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#E3F2FD",
-    borderRadius: 15,
-    padding: 20,
-    marginVertical: 15,
-    width: "90%",
-    alignSelf: "center",
-    alignItems: "center",
+  cardWrapper: {
+    marginHorizontal: 18,
+    marginVertical: 14,
     shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 4,
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 7,
+    borderRadius: 22,
+  },
+  card: {
+    borderRadius: 20,
+    marginHorizontal: 18,
+    marginVertical: 14,
+    paddingVertical: 20,
+    paddingHorizontal: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 6,
+    alignItems: "center",
+    borderWidth: 1.4,
+    borderColor: "#90b4f5",
+    backgroundColor: "#ffffff",
+    shadowColor: "#ffffff",
+    shadowOpacity: 0.8,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: -2 },
+  },
+  questionText: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#1e3a8a",
+    marginBottom: 12,
+    textAlign: "center",
+    includeFontPadding: false,
+    paddingVertical: 4,
+    lineHeight: 26,
   },
   image: {
-    width: '100%',
-    height: 200,
-    borderRadius: 10,
-    marginBottom: 15,
+    width: "100%",
+    height: 190,
+    borderRadius: 14,
+    marginBottom: 14,
   },
-  question: {
-    fontSize: 18,
-    fontWeight: "bold",
-    textAlign: "center",
-    color: "#0D47A1",
-    marginBottom: 10,
+  pickerWrapper: {
+    width: "100%",
+    borderWidth: 1.2,
+    borderColor: "#90caf9",
+    borderRadius: 10,
+    backgroundColor: "#f8fbff",
+    paddingVertical: Platform.OS === "android" ? 6 : 8,
+    marginBottom: -2,
+    justifyContent: "center",
+    overflow: "hidden",
   },
   picker: {
     width: "100%",
-    backgroundColor: "#fff",
-    borderRadius: 8,
+    height: 55,
+    color: "#1e40af",
+    lineHeight: 24,
+    textAlignVertical: "center",
+    fontWeight: "500",
   },
 });
 
-export default QuestionCard;
+
